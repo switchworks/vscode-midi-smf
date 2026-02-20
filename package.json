@@ -1,0 +1,52 @@
+{
+  "name": "vscode-midi-smf",
+  "displayName": "vscode-midi-smf",
+  "description": "Standard MIDI File Editor",
+  "version": "0.1.0",
+  "publisher": "switchworks",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/switchworks/vscode-midi-smf"
+  },
+  "engines": {
+    "vscode": "^1.109.0"
+  },
+  "icon": "images/icon.png",
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [],
+  "main": "./out/extension.js",
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "midiEditor.eventList",
+        "displayName": "MIDI Event List",
+        "selector": [{ "filenamePattern": "*.mid" }],
+        "priority": "default"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src",
+    "test": "vscode-test",
+    "test:unit": "npm run compile && node node_modules/mocha/bin/mocha.js out/test/unit/*.test.js"
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.10",
+    "@types/node": "22.x",
+    "@types/vscode": "^1.109.0",
+    "@vscode/test-cli": "^0.0.12",
+    "@vscode/test-electron": "^2.5.2",
+    "eslint": "^9.39.2",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.54.0"
+  },
+  "dependencies": {
+    "midi-file": "^1.2.4"
+  }
+}
